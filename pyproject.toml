@@ -5,7 +5,7 @@ description = "Python library for Ring doorbells, cameras, chimes and intercoms"
 authors = [{ name = "Ron Klinkien" }, { name = "python-ring-doorbell developers" }]
 license = { text="LGPL-3.0-or-later" }
 readme = "README.md"
-requires-python = ">=3.10.0"
+requires-python = ">=3.11.0"
 dependencies = [
     "oauthlib>=4.0.1,<5",
     "pytz>=2022.0",
@@ -30,9 +30,10 @@ classifiers = [
     "License :: OSI Approved :: GNU Lesser General Public License v3 or later (LGPLv3+)",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Topic :: Home Automation",
     "Topic :: Software Development :: Libraries :: Python Modules"
 ]

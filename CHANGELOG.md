@@ -43,7 +43,7 @@ name is now `python_ring` and the CLI is `python-ring`.
   `started` reflects the real state of the push receiver
 - ICE candidates arriving before the WebRTC stream exists are no longer an error
 - No more "Task cannot await on itself" when Ring closes a stream
-- Use `aiohttp.encode_basic_auth` (requires aiohttp 3.14), drop Python 3.9
+- Use `aiohttp.encode_basic_auth` (requires aiohttp 3.14), drop Python 3.9 and 3.10
 - Require oauthlib 4.0.1 for its security fixes
 
 Based on open pull requests for python-ring-doorbell by reeve, danielcolquitt,
