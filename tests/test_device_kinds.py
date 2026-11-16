@@ -138,7 +138,10 @@ def test_device_kind(
     ],
 )
 def test_camera_kind_with_optional_battery(
-    kind: str, model: str, attrs: dict[str, Any], has_battery: bool
+    kind: str,
+    model: str,
+    attrs: dict[str, Any],
+    has_battery: bool,  # noqa: FBT001
 ) -> None:
     """These cameras are sold mains-powered and battery-powered."""
     device = make_device(RingStickUpCam, {"kind": kind, **attrs})

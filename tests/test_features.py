@@ -119,7 +119,10 @@ async def test_event_detection_type(ring: Ring, detection_type: str | None) -> N
 )
 @pytest.mark.freeze_time("2026-01-01 00:00:01")
 async def test_intercom_video(
-    ring: Ring, aiointercept_mock, kind: str, has_video: bool
+    ring: Ring,
+    aiointercept_mock,
+    kind: str,
+    has_video: bool,  # noqa: FBT001
 ) -> None:
     intercom = ring.devices()["other"][0]
     intercom._attrs["kind"] = kind
