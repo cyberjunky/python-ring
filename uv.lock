@@ -2230,7 +2230,7 @@ dev = [
     { name = "requests-mock" },
     { name = "ruff" },
     { name = "types-aiofiles", specifier = ">=23" },
-    { name = "types-oauthlib", specifier = ">=3.0.0,<4" },
+    { name = "types-oauthlib", specifier = "==3.2.0.20240806" },
     { name = "types-pytz", specifier = ">=2022.0" },
 ]
 
@@ -2451,11 +2451,11 @@ wheels = [
 
 [[package]]
 name = "types-oauthlib"
-version = "3.3.0.20260724"
+version = "3.2.0.20240806"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/9e/ed/72823bc9c60e8f5354827eec6b85aa1baec94b3ca6c62f8e104c3717c31b/types_oauthlib-3.3.0.20260724.tar.gz", hash = "sha256:00c7dab6a2f764e991180bff4bdb1ba8bddb1d546013b1c81f903192c30f2386", size = 26194, upload-time = "2026-07-24T04:58:57.564Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/4f/aa/73047cdeb1a0cdbca65d163742570cff58ebd93d0847604469bc08809bf4/types-oauthlib-3.2.0.20240806.tar.gz", hash = "sha256:31a8d7f7bffc067a4143d30167694ccb304316aced04de50741014155f502043", size = 16483, upload-time = "2024-08-06T02:30:17.964Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/2b/e8/96d1e19015c1384022a296a2e73d7843739ccc2f13afcaed5c2f797c86e4/types_oauthlib-3.3.0.20260724-py3-none-any.whl", hash = "sha256:73bc776c00ed00957bc1422a3a53696d8aa18f24c47a628e08566c0d4e0a6bbd", size = 48967, upload-time = "2026-07-24T04:58:56.634Z" },
+    { url = "https://files.pythonhosted.org/packages/12/fc/15f3e0611429455b60734e4b2b566440d47ea284b5897b9b3f2638c2bd6a/types_oauthlib-3.2.0.20240806-py3-none-any.whl", hash = "sha256:581bb8e194700d16ae1f0b62a6039261ed1afd0b88e78782e1c48f6507c52f34", size = 34735, upload-time = "2024-08-06T02:30:16.396Z" },
 ]
 
 [[package]]
