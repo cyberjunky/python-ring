@@ -6,7 +6,7 @@ on:
     tags:
       - '*'
 env:
-  UV_VERSION: 0.4.17
+  UV_VERSION: 0.13.8
   PYPI_PROJECT: python-ring
   PYTHON_VERSION: 3.12
 
