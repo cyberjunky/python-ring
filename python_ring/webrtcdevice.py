@@ -4,9 +4,12 @@ from __future__ import annotations
 
 import contextlib
 import logging
-from typing import TYPE_CHECKING
+import time
+from typing import TYPE_CHECKING, Any
 
-from python_ring.const import ICE_SERVERS
+import aiofiles
+
+from python_ring.const import API_URI_SNAPSHOT, ICE_SERVERS, TAKE_SNAPSHOT_ENDPOINT
 from python_ring.exceptions import RingError
 from python_ring.webrtcstream import RingWebRtcMessageCallback, RingWebRtcStream
 
@@ -26,6 +29,41 @@ class RingWebRtcMixin:
     _ring: Ring
     device_api_id: int
     _webrtc_streams: dict[str, RingWebRtcStream]
+    _attrs: dict[str, Any]
+
+    async def async_take_snapshot(
+        self, max_age: int = 30, max_wait: int = 10, filename: str | None = None
+    ) -> bytes | None:
+        """
+        Take a snapshot and download it.
+
+        If a snapshot already exists which is less that max_age seconds old, it will
+        be returned immediately. Otherwise, we'll wait at most max_wait seconds for
+        a fresh one before giving up. A 404 response from this method typically
+        indicates a server-side timeout (try increasing max_wait).
+        """
+        request_time_s = time.time()
+        oldest_ms = int(request_time_s - max_age) * 1000
+
+        params = {
+            "after-ms": oldest_ms,
+            "max-wait-ms": max_wait * 1000,
+            "extras": "force",
+        }
+
+        resp = await self._ring.async_query(
+            TAKE_SNAPSHOT_ENDPOINT.format(self._attrs.get("id")),
+            extra_params=params,
+            base_uri=API_URI_SNAPSHOT,
+            timeout=max_wait + 1,
+        )
+
+        snapshot = resp.content
+        if filename:
+            async with aiofiles.open(filename, "wb") as jpg:
+                await jpg.write(snapshot)
+            return None
+        return snapshot
 
     async def generate_webrtc_stream(
         self, sdp_offer: str, *, keep_alive_timeout: int | None = 30

@@ -4,9 +4,10 @@ from __future__ import annotations
 
 import json
 import re
+import time
 
 import pytest
-from python_ring import Ring, RingError
+from python_ring import Ring, RingCapability, RingError
 from python_ring.listen import RingEventListener
 
 from tests.conftest import json_request_kwargs, load_alert_v2, nojson_request_kwargs
@@ -107,3 +108,36 @@ async def test_event_detection_type(ring: Ring, detection_type: str | None) -> N
 
     assert len(events) == 1
     assert events[0].detection_type == detection_type
+
+
+@pytest.mark.parametrize(
+    ("kind", "has_video"),
+    [
+        pytest.param("intercom_handset_video", True, id="video"),
+        pytest.param("intercom_handset_audio", False, id="audio"),
+    ],
+)
+@pytest.mark.freeze_time("2026-01-01 00:00:01")
+async def test_intercom_video(
+    ring: Ring, aiointercept_mock, kind: str, has_video: bool
+) -> None:
+    intercom = ring.devices()["other"][0]
+    intercom._attrs["kind"] = kind
+    assert intercom.has_capability(RingCapability.VIDEO) is has_video
+
+    aiointercept_mock.get(
+        re.compile(r"^https://app-snaps.ring.com.*$"), content_type="image/jpeg"
+    )
+    assert isinstance(await intercom.async_take_snapshot(), bytes)
+    kwargs = nojson_request_kwargs()
+    kwargs["params"] = {
+        "after-ms": (int(time.time()) - 30) * 1000,
+        "max-wait-ms": 10_000,
+        "extras": "force",
+    }
+    kwargs["timeout"] = 11
+    aiointercept_mock.assert_called_with(
+        url=f"https://app-snaps.ring.com/snapshots/next/{intercom._attrs['id']}",
+        method="GET",
+        **kwargs,
+    )
