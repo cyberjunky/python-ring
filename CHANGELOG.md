@@ -32,7 +32,7 @@ name is now `python_ring` and the CLI is `python-ring`.
   `battery_life_2`
 - `RingEvent.detection_type` with Ring's smart detection type (`human`,
   `moving_vehicle`, `package_delivery`, ...)
-- WebRTC live view for intercoms
+- WebRTC live view, snapshots and the VIDEO capability for Ring Intercom Video
 - New snapshot method `async_take_snapshot` using a more reliable endpoint (`async_get_snapshot` is deprecated)
 
 **Fixes:**

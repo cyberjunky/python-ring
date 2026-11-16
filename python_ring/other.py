@@ -16,6 +16,7 @@ from python_ring.const import (
     INTERCOM_INVITATIONS_ENDPOINT,
     INTERCOM_KINDS,
     INTERCOM_OPEN_ENDPOINT,
+    INTERCOM_VIDEO_KINDS,
     MIC_VOL_MAX,
     MIC_VOL_MIN,
     MSG_VOL_OUTBOUND,
@@ -77,6 +78,8 @@ class RingOther(RingWebRtcMixin, RingGeneric):
             RingCapability.DING,
         ]:
             return self.kind in INTERCOM_KINDS
+        if capability == RingCapability.VIDEO:
+            return self.kind in INTERCOM_VIDEO_KINDS
         return False
 
     @property

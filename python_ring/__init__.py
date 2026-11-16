@@ -33,7 +33,6 @@ __all__ = [
     "RingDoorBell",
     "RingError",
     "RingEvent",
-    "RingEvent",
     "RingEventKind",
     "RingEventListener",
     "RingEventListenerConfig",

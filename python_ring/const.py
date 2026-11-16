@@ -210,6 +210,7 @@ ELITE_CAM_360_KINDS = ["hexa_camera_6_v1"]
 BEAM_KINDS = ["beams_ct200_transformer"]
 
 INTERCOM_KINDS = ["intercom_handset_audio", "intercom_handset_video"]
+INTERCOM_VIDEO_KINDS = ["intercom_handset_video"]
 
 # error strings
 MSG_BOOLEAN_REQUIRED = "Boolean value is required."
